@@ -3,16 +3,17 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --port 3000",
+    "dev": "npm run build --prefix shared-types && next dev --port 3000",
     "build": "npm run build --prefix shared-types && next build",
     "start": "next start",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
-    "lint": "tsc --noEmit",
-    "clean": "rm -rf .next"
+    "lint": "npm run build --prefix shared-types && tsc --noEmit",
+    "clean": "node -e \"require('fs').rmSync('.next',{recursive:true,force:true})\""
   },
   "dependencies": {
+    "@finsight/shared-types": "file:./shared-types",
     "@hookform/resolvers": "^3.9.0",
     "@radix-ui/react-alert-dialog": "^1.1.0",
     "@radix-ui/react-avatar": "^1.1.0",
@@ -33,7 +34,6 @@
     "@radix-ui/react-tooltip": "^1.1.0",
     "@tanstack/react-query": "^5.51.0",
     "@tanstack/react-table": "^8.19.0",
-    "@finsight/shared-types": "file:./shared-types",
     "@types/node": "^20.14.0",
     "@types/papaparse": "^5.3.14",
     "@types/react": "^18.3.0",
@@ -67,5 +67,16 @@
     "@vitejs/plugin-react": "^5.1.4",
     "jsdom": "^27.0.1",
     "vitest": "^3.2.4"
+  },
+  "optionalDependencies": {
+    "@next/swc-darwin-arm64": "14.2.33",
+    "@next/swc-darwin-x64": "14.2.33",
+    "@next/swc-linux-arm64-gnu": "14.2.33",
+    "@next/swc-linux-arm64-musl": "14.2.33",
+    "@next/swc-linux-x64-gnu": "14.2.33",
+    "@next/swc-linux-x64-musl": "14.2.33",
+    "@next/swc-win32-arm64-msvc": "14.2.33",
+    "@next/swc-win32-ia32-msvc": "14.2.33",
+    "@next/swc-win32-x64-msvc": "14.2.33"
   }
 }

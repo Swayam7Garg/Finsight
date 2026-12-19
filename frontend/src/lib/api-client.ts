@@ -1,7 +1,7 @@
 import { getSession, signOut } from "next-auth/react";
+import { API_BASE_URL } from "@/lib/api-config";
 
-const NEXT_PUBLIC_API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000/api/v1";
-const BASE_URL = typeof window === "undefined" ? (process.env.API_URL ?? NEXT_PUBLIC_API_URL) : NEXT_PUBLIC_API_URL;
+const BASE_URL = API_BASE_URL;
 
 /**
  * Custom error class for API errors with structured error data.

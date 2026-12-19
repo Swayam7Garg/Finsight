@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
+import { API_BASE_URL } from "@/lib/api-config";
 
 // Extend the register schema with confirmPassword and terms
 const registerFormSchema = registerSchema
@@ -85,7 +86,7 @@ export function RegisterPageClient() {
   async function onSubmit(data: RegisterFormValues) {
     try {
       // Call the register endpoint
-      const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000/api/v1";
+      const API_URL = API_BASE_URL;
       const response = await fetch(`${API_URL}/auth/register`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },

@@ -10,7 +10,7 @@ spring:
           model: gemini-2.5-flash
 
 server:
-  port: ${AGENT_PORT:5200}
+  port: ${PORT:${AGENT_PORT:5200}}
 
 finsight:
   mcp:

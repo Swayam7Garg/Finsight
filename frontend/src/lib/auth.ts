@@ -1,13 +1,12 @@
 import { type NextAuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
+import { API_BASE_URL } from "@/lib/api-config";
 
-const NEXT_PUBLIC_API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000/api/v1";
-const API_URL = process.env.API_URL ?? NEXT_PUBLIC_API_URL;
 
 /**
  * NextAuth.js configuration for FinSight.
  *
- * Uses a CredentialsProvider that authenticates against the Express backend.
+ * Uses a CredentialsProvider that authenticates against the Spring Boot API.
  * The JWT callback stores the access/refresh tokens and user info.
  * The session callback exposes the access token and user data to the client.
  */
@@ -26,7 +25,7 @@ export const authOptions: NextAuthOptions = {
         }
 
         try {
-          const response = await fetch(`${API_URL}/auth/login`, {
+          const response = await fetch(`${API_BASE_URL}/auth/login`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({

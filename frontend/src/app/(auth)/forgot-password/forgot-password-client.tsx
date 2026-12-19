@@ -4,6 +4,7 @@ import { useState, useMemo } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
+import { API_BASE_URL } from "@/lib/api-config";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { forgotPasswordSchema, resetPasswordSchema } from "@finsight/shared-types";
@@ -19,7 +20,7 @@ import { cn } from "@/lib/utils";
 // Constants
 // ---------------------------------------------------------------------------
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000/api/v1";
+const API_URL = API_BASE_URL;
 
 // ---------------------------------------------------------------------------
 // Step 2 schema — email is carried from state; only password fields live here

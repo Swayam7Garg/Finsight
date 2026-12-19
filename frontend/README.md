@@ -28,28 +28,38 @@ Next.js 14 frontend for FinSight -- the authenticated dashboard where users mana
 ### Prerequisites
 
 - Node.js >= 18
-- The API server (`@finsight/api`) running on port 4000 (or set `NEXT_PUBLIC_API_URL`)
-- `@finsight/shared-types` built (`npx turbo build --filter=@finsight/shared-types`)
+- The Spring Boot API running on port 4000 (or set `NEXT_PUBLIC_API_URL`)
+- Dependencies installed with `npm ci`
 
 ### Environment Variables
 
-Copy `.env.example` at the monorepo root and fill in the web-specific values:
+Copy `frontend/.env.example` to `frontend/.env.local` for local development. Configure the same values in the hosting provider for production:
 
 | Variable | Required | Default | Description |
 |----------|----------|---------|-------------|
 | `NEXTAUTH_SECRET` | Yes | -- | Random string, min 32 chars. Used to encrypt the JWT cookie. |
 | `NEXTAUTH_URL` | Yes | -- | Base URL of this app (e.g. `http://localhost:3000`). |
-| `NEXT_PUBLIC_API_URL` | Yes | `http://localhost:4000/api/v1` | Full base URL of the Express API including `/api/v1`. |
+| `NEXT_PUBLIC_API_URL` | Yes | `http://localhost:4000/api/v1` | Full base URL of the Spring Boot API including `/api/v1`. |
 | `NEXT_PUBLIC_GOOGLE_CLIENT_ID` | No | -- | Google OAuth client ID (if Google login is enabled). |
 
+### Vercel deployment
+
+Set the Vercel project root directory to `frontend`. The production build runs with `npm run build` and compiles the shared types before Next.js.
+
+Set these Vercel environment variables:
+
+- `NEXT_PUBLIC_API_URL`: public Spring API base URL ending in `/api/v1`
+- `NEXTAUTH_URL`: the deployed Vercel origin
+- `NEXTAUTH_SECRET`: a unique random secret of at least 32 characters
+- `NEXT_PUBLIC_SITE_URL`: the deployed Vercel origin, if the site metadata should use a fixed canonical URL
+
+The Spring API must be hosted separately from Vercel. Configure its `MONGODB_URI`, `JWT_SECRET`, `JWT_REFRESH_SECRET`, and `CORS_ORIGINS`; the database URI and API URL must not point to localhost in production.
 ### Running Standalone
 
 ```bash
-# From monorepo root
-npm run dev              # starts all packages (recommended)
-
-# Or just the web app (shared-types must be built first)
-npx turbo dev --filter=@finsight/web
+# From the frontend directory
+npm ci
+npm run dev
 ```
 
 The app starts on [http://localhost:3000](http://localhost:3000).
